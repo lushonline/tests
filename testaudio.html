@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microphone Access Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      text-align: center;
+    }
+    .status {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Microphone Access Test</h1>
+  <p>This page will request access to your microphone.</p>
+  <button id="requestBtn">Request Microphone Access</button>
+  <div class="status" id="status">Status: Not requested</div>
+
+  <script>
+    const button = document.getElementById('requestBtn');
+    const status = document.getElementById('status');
+
+    async function requestMicrophone() {
+      status.textContent = 'Requesting microphone access...';
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Just stop immediately — we only care about permission
+        stream.getTracks().forEach(track => track.stop());
+        status.textContent = 'Microphone access granted ✅';
+      } catch (err) {
+        console.error('Error accessing microphone:', err);
+        status.textContent = 'Access denied ❌ (' + err.name + ')';
+      }
+    }
+
+    button.addEventListener('click', requestMicrophone);
+  </script>
+</body>
+</html>
